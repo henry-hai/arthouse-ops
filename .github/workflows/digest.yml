@@ -4,15 +4,14 @@ name: weekly digest
 # is set to true, and the job itself checks the send day and the once per day
 # mark before sending anything.
 #
-# 17:00 UTC is 9:00 AM Pacific in winter, which is the earliest the summary
-# should land, and three hours after the pipeline so it reads a sheet that has
-# already been updated. GitHub delays scheduled runs under load, historically by
-# up to 90 minutes here, so the real arrival is 9:00 to 10:30 AM and never
-# earlier. Cron is UTC year round, so switch back to "0 16 * * 0" when daylight
-# saving starts in March to hold 9:00 AM.
+# 16:47 UTC is 8:47 AM Pacific in winter, three and a half hours after the
+# pipeline so it normally reads a sheet that has already been updated. It is off
+# the top of the hour because GitHub's queue is busiest there and runs at minute
+# 00 were starting hours late. GitHub still promises no exact time. Cron is UTC
+# year round, so switch to "47 15 * * 0" when daylight saving starts in March.
 on:
   schedule:
-    - cron: "0 17 * * 0"
+    - cron: "47 16 * * 0"
   workflow_dispatch:
     inputs:
       dry_run:
