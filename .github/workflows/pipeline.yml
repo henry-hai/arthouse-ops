@@ -1,11 +1,11 @@
 name: lead pipeline
 
-# Sunday 14:00 UTC, the same slot the n8n schedule trigger used. While both
-# implementations are running, this one is the second to touch the sheet, and
-# the upsert on entry_id means that is a no-op rather than a duplicate.
+# Sunday 13:17 UTC, 5:17 AM Pacific in winter. GitHub's queue is busiest at the
+# top of the hour, and at minute 00 these runs were starting hours late. If a run
+# repeats, the upsert on entry_id means nothing is written twice.
 on:
   schedule:
-    - cron: "0 14 * * 0"
+    - cron: "17 13 * * 0"
   workflow_dispatch:
     inputs:
       dry_run:
